@@ -221,7 +221,7 @@ function App() {
       return;
     }
     try {
-      const res = await fetch("http://localhost:8080/api/auth/login", {
+      const res = await fetch("https://whack-a-mole-production-050b.up.railway.app/users/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -244,7 +244,7 @@ function App() {
 
   const handleRegister = async () => {
     if (!username.trim() || !password.trim()) {
-      setAuthError("Please enter username and password!");
+      setAuthError("Please enthttps://whack-a-mole-production-050b.up.railway.app/userster username and password!");
       return;
     }
     if (password.length < 4) {
@@ -252,7 +252,7 @@ function App() {
       return;
     }
     try {
-      const res = await fetch("http://localhost:8080/api/auth/register", {
+      const res = await fetch("https://whack-a-mole-production-050b.up.railway.app/users/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password })
@@ -274,7 +274,7 @@ function App() {
 
   const saveScore = async (finalScore) => {
     try {
-      await fetch("http://localhost:8080/api/scores", {
+      await fetch("", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ playerName, score: finalScore })
@@ -287,7 +287,7 @@ function App() {
 
   const fetchTopScores = async () => {
     try {
-      const res = await fetch("http://localhost:8080/api/scores/top");
+      const res = await fetch("https://whack-a-mole-production-050b.up.railway.app/api/scores/top");
       const data = await res.json();
       setTopScores(data);
     } catch (error) {
